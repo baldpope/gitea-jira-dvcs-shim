@@ -1,0 +1,47 @@
+# Install (as root), from a checkout of this repository:
+#   useradd --system --home /opt/gitea-jira-dvcs-shim --shell /usr/sbin/nologin dvcs-shim
+#   mkdir -p /opt/gitea-jira-dvcs-shim /etc/gitea-jira-dvcs-shim
+#   python3 -m venv /opt/gitea-jira-dvcs-shim/venv
+#   /opt/gitea-jira-dvcs-shim/venv/bin/pip install -r requirements.txt
+#   /opt/gitea-jira-dvcs-shim/venv/bin/pip install --no-deps .
+#   cp config.toml.example /etc/gitea-jira-dvcs-shim/config.toml        # then edit it
+#   install -m 0640 -o root -g dvcs-shim .env.example /etc/gitea-jira-dvcs-shim/secrets.env   # then fill it in
+#   cp examples/gitea-jira-dvcs-shim.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now gitea-jira-dvcs-shim
+#   journalctl -u gitea-jira-dvcs-shim -f        # watch for "UNIMPLEMENTED" lines
+[Unit]
+Description=Gitea to Jira DVCS shim
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dvcs-shim
+Group=dvcs-shim
+WorkingDirectory=/opt/gitea-jira-dvcs-shim
+
+# Non-secrets: config.toml. Secrets: KEY=value lines (GITEA_TOKEN, OAUTH_CLIENT_SECRET, WEBHOOK_SECRET).
+Environment=CONFIG_FILE=/etc/gitea-jira-dvcs-shim/config.toml
+EnvironmentFile=/etc/gitea-jira-dvcs-shim/secrets.env
+
+# Loopback only: the reverse proxy is the sole way in. The service keeps no state, so one worker is plenty.
+ExecStart=/opt/gitea-jira-dvcs-shim/venv/bin/uvicorn gitea_jira_dvcs.app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

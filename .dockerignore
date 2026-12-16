@@ -1,0 +1,9 @@
+.git
+.env
+config.toml
+tests
+docs
+examples
+.github
+__pycache__
+*.egg-info

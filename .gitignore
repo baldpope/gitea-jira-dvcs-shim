@@ -1,0 +1,20 @@
+# Local configuration and secrets: never commit these
+.env
+config.toml
+*.pem
+*.key
+
+# Third-party binaries and anything derived from them (see CONTRIBUTING.md)
+*.jar
+jira-jars/
+decompiled*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/

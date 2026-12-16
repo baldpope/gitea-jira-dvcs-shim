@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitea-jira-dvcs-shim"
+version = "0.1.0"
+description = "Lets Jira Data Center's DVCS connector populate the Development panel from Gitea, by emulating a GitHub Enterprise server."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["gitea", "jira", "dvcs", "development panel", "github enterprise", "webhook"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "fastapi>=0.115,<0.116",
+    "uvicorn>=0.30",
+    "httpx>=0.27,<0.28",
+    "pydantic-settings[toml]>=2.5,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

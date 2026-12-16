@@ -1,0 +1,40 @@
+# Caddy: Gitea and the shim on ONE hostname. UNTESTED against a live Jira; syntax-checked only.
+# Jira's source address: replace 192.0.2.10.
+
+gitea.example.com {
+	@jira remote_ip 192.0.2.10
+
+	# GitHub-style API: Jira only.
+	@api path /api/v3/*
+	handle @api {
+		@notjira not remote_ip 192.0.2.10
+		respond @notjira 403
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Gitea's webhooks (the shim checks the URL token itself).
+	handle /webhook/relay {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Only our client_id is the shim's; Gitea has its own endpoint at this path.
+	@oauth_authorize {
+		path /login/oauth/authorize
+		query client_id=gitea-jira-dvcs
+	}
+	handle @oauth_authorize {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	@oauth_token {
+		path /login/oauth/access_token
+		remote_ip 192.0.2.10
+	}
+	handle @oauth_token {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

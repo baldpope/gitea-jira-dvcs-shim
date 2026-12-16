@@ -1,0 +1,11 @@
+# Example only. Put a TLS-terminating reverse proxy in front (see docs/reverse-proxy.md); the shim
+# must NOT be exposed directly, so it is published on loopback only.
+services:
+  dvcs-shim:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file: .env                                   # GITEA_TOKEN, OAUTH_CLIENT_SECRET, WEBHOOK_SECRET
+    volumes:
+      - ./config.toml:/app/config.toml:ro

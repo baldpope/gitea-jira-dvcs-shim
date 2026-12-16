@@ -1,0 +1,14 @@
+# Copy to config.toml and edit. Non-secret settings only; put secrets (GITEA_TOKEN,
+# OAUTH_CLIENT_SECRET, WEBHOOK_SECRET) in .env or the environment.
+# Environment variables and .env override anything set here.
+
+gitea_url = "https://gitea.example.com"          # Gitea, as the shim reaches it (may be http://127.0.0.1:3000)
+shim_public_url = "https://gitea.example.com"    # MUST equal Gitea's public URL (ROOT_URL): it is also the Host URL you give Jira
+jira_url = "https://jira.example.com"            # Jira's own base URL; OAuth redirects and webhook targets must be under it
+oauth_client_id = "gitea-jira-dvcs"              # entered into Jira's DVCS account form
+
+# Optional
+# gitea_web_url = "https://gitea.example.com"    # where browsers are redirected for repo links (default: gitea_url)
+# ca_bundle = "/etc/ssl/corp-ca.pem"             # PEM with your internal CA(s), used for TLS to Gitea and Jira
+# gitea_max_page_size = 50                       # must match Gitea's [api] MAX_RESPONSE_ITEMS
+# http_timeout = 20.0

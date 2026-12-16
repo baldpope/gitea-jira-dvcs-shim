@@ -1,0 +1,5 @@
+# Exact versions the project is tested with (see CI). pyproject.toml carries the supported ranges.
+fastapi==0.115.0
+uvicorn==0.30.6
+httpx==0.27.2
+pydantic-settings[toml]==2.5.2
