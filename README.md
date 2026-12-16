@@ -24,7 +24,7 @@ commits, branches, pull requests (open and merged), author lookup, and near-real
 | Component | Tested with | Notes |
 |---|---|---|
 | Jira | **9.12.4** (Data Center/Server), DVCS connector plugin **6.1.4** | Other 9.x versions probably work, unverified. **Jira Cloud is not supported**: it cannot reach an on-premise host and uses a different integration. |
-| Gitea | _version: fill in before release_ | Needs fine-grained token scopes (Gitea 1.20+). |
+| Gitea | **28.4.0** | Needs fine-grained token scopes (Gitea 1.20+). |
 | Python | 3.9 – 3.12 | Test suite verified on 3.9 and 3.12; the CI workflow covers 3.9–3.12. |
 
 This is an **unofficial integration of a version of Jira that is itself out of vendor support**, and it
